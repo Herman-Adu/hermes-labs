@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<line x1="0" y1="0" x2="1672" y2="941" stroke="#f97316" stroke-opacity="0.03" stroke-width="1"/>
+<line x1="418" y1="0" x2="418" y2="941" stroke="#f97316" stroke-opacity="0.04" stroke-width="0.5"/>
+<line x1="836" y1="0" x2="836" y2="941" stroke="#f97316" stroke-opacity="0.04" stroke-width="0.5"/>
+<line x1="1254" y1="0" x2="1254" y2="941" stroke="#f97316" stroke-opacity="0.04" stroke-width="0.5"/>
+<line x1="0" y1="235" x2="1672" y2="235" stroke="#f97316" stroke-opacity="0.03" stroke-width="0.5"/>
+<line x1="0" y1="470" x2="1672" y2="470" stroke="#f97316" stroke-opacity="0.03" stroke-width="0.5"/>
+<line x1="0" y1="705" x2="1672" y2="705" stroke="#f97316" stroke-opacity="0.03" stroke-width="0.5"/>
+<circle cx="836" cy="420" r="180" fill="none" stroke="#f97316" stroke-opacity="0.15" stroke-width="1"/>
+<circle cx="836" cy="420" r="120" fill="none" stroke="#f97316" stroke-opacity="0.2" stroke-width="1"/>
+<circle cx="836" cy="420" r="60" fill="none" stroke="#f97316" stroke-opacity="0.3" stroke-width="1.5"/>
+<circle cx="836" cy="420" r="8" fill="#f97316" opacity="0.5" filter="url(#glow)"/>
+<text x="836" y="480" text-anchor="middle" fill="#f97316" opacity="0.15" font-family="monospace" font-size="10" letter-spacing="8">INITIALIZING PROTOCOL // v3.0.0</text>
+<rect x="736" y="530" width="200" height="2" fill="#f97316" opacity="0.08"/>
+<rect x="736" y="534" width="140" height="2" fill="#f97316" opacity="0.05"/>
+<rect x="736" y="538" width="170" height="2" fill="#f97316" opacity="0.03"/>
+<circle cx="150" cy="150" r="4" fill="#f97316" opacity="0.3"/>
+<circle cx="1522" cy="800" r="4" fill="#f97316" opacity="0.3"/>
+<circle cx="120" cy="700" r="3" fill="#f97316" opacity="0.2"/>
+<circle cx="1550" cy="200" r="3" fill="#f97316" opacity="0.2"/>
+<path d="M80 80 l20 0 l0 20 l-20 0 z" fill="none" stroke="#f97316" stroke-opacity="0.08" stroke-width="1"/>
+<path d="M1572 80 l20 0 l0 20 l-20 0 z" fill="none" stroke="#f97316" stroke-opacity="0.08" stroke-width="1"/>
+<path d="M80 841 l20 0 l0 20 l-20 0 z" fill="none" stroke="#f97316" stroke-opacity="0.08" stroke-width="1"/>
+<path d="M1572 841 l20 0 l0 20 l-20 0 z" fill="none" stroke="#f97316" stroke-opacity="0.08" stroke-width="1"/>
+
+</svg>

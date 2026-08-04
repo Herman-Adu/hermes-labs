@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.next/
+
+# Environment
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+out/
+dist/
+
+# Script artifacts
+scripts/*.pyc

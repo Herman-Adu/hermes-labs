@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<!-- Portal ring -->
+<circle cx="550" cy="450" r="200" fill="none" stroke="#f97316" opacity="0.06" stroke-width="1"/>
+<circle cx="550" cy="450" r="160" fill="none" stroke="#f97316" opacity="0.1" stroke-width="1.5" stroke-dasharray="8 4"/>
+<circle cx="550" cy="450" r="120" fill="none" stroke="#f97316" opacity="0.15" stroke-width="2"/>
+<circle cx="550" cy="450" r="40" fill="#f97316" fill-opacity="0.04" stroke="#f97316" opacity="0.2" stroke-width="1.5" filter="url(#glow)"/>
+<circle cx="550" cy="450" r="8" fill="#f97316" opacity="0.3" filter="url(#glow-lg)"/>
+<!-- Terminal on right -->
+<rect x="950" y="250" width="520" height="400" rx="10" fill="#0a0a0a" stroke="#f97316" opacity="0.08" stroke-width="1"/>
+<circle cx="975" cy="275" r="6" fill="#ef4444" opacity="0.5"/>
+<circle cx="995" cy="275" r="6" fill="#eab308" opacity="0.5"/>
+<circle cx="1015" cy="275" r="6" fill="#22c55e" opacity="0.5"/>
+<text x="1040" y="280" fill="#a0a0a0" opacity="0.2" font-family="monospace" font-size="10">terminal — bash</text>
+<text x="980" y="330" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="13">$ curl -fsSL https://hermes</text>
+<text x="980" y="355" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="13">  -agent.nousresearch.com</text>
+<text x="980" y="380" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="13">  /install.sh | bash</text>
+<text x="980" y="420" fill="#e0e0e0" opacity="0.3" font-family="monospace" font-size="12">Downloading Hermes v3.0.0 ...</text>
+<text x="980" y="450" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="12">✓ Extracting</text>
+<text x="980" y="475" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="12">✓ Configuring docker backend</text>
+<text x="980" y="500" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="12">✓ Initializing skill system</text>
+<text x="980" y="530" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="12">$ ▊</text>
+
+</svg>

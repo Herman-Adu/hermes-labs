@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<!-- Three layered circles -->
+<circle cx="836" cy="420" r="280" fill="none" stroke="#a0a0a0" opacity="0.06" stroke-width="1"/>
+<text x="836" y="160" text-anchor="middle" fill="#a0a0a0" opacity="0.15" font-family="monospace" font-size="9">HOST SYSTEM</text>
+<circle cx="836" cy="420" r="180" fill="none" stroke="#f97316" opacity="0.12" stroke-width="1.5"/>
+<text x="836" y="260" text-anchor="middle" fill="#f97316" opacity="0.2" font-family="monospace" font-size="9">DOCKER CONTAINER</text>
+<circle cx="836" cy="420" r="80" fill="none" stroke="#22c55e" opacity="0.2" stroke-width="2"/>
+<text x="836" y="415" text-anchor="middle" fill="#22c55e" opacity="0.35" font-family="monospace" font-size="9">/project</text>
+<text x="836" y="430" text-anchor="middle" fill="#22c55e" opacity="0.2" font-family="monospace" font-size="7">MOUNT</text>
+<line x1="600" y1="600" x2="700" y2="550" stroke="#a0a0a0" opacity="0.05" stroke-width="0.5"/>
+<text x="480" y="620" fill="#a0a0a0" opacity="0.1" font-family="monospace" font-size="7">~/.ssh</text>
+<line x1="1050" y1="550" x2="1100" y2="570" stroke="#a0a0a0" opacity="0.05" stroke-width="0.5"/>
+<text x="1060" y="590" fill="#a0a0a0" opacity="0.1" font-family="monospace" font-size="7">/etc/passwd</text>
+<line x1="550" y1="480" x2="480" y2="500" stroke="#a0a0a0" opacity="0.05" stroke-width="0.5"/>
+<text x="430" y="505" fill="#a0a0a0" opacity="0.1" font-family="monospace" font-size="7">.env</text>
+
+</svg>

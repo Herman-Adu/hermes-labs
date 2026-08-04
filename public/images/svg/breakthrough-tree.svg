@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<!-- Root node -->
+<circle cx="836" cy="150" r="20" fill="none" stroke="#f97316" opacity="0.3" stroke-width="1.5"/>
+<circle cx="836" cy="150" r="6" fill="#f97316" opacity="0.4" filter="url(#glow)"/>
+<text x="836" y="140" text-anchor="middle" fill="#f97316" opacity="0.15" font-family="monospace" font-size="7">HERMES</text>
+<!-- Level 1 branches -->
+<line x1="836" y1="170" x2="620" y2="300" stroke="#f97316" opacity="0.12" stroke-width="1"/>
+<line x1="836" y1="170" x2="836" y2="300" stroke="#f97316" opacity="0.12" stroke-width="1"/>
+<line x1="836" y1="170" x2="1052" y2="300" stroke="#f97316" opacity="0.12" stroke-width="1"/>
+<!-- Level 1 nodes -->
+<circle cx="620" cy="300" r="14" fill="none" stroke="#f97316" opacity="0.2" stroke-width="1"/>
+<circle cx="620" cy="300" r="4" fill="#f97316" opacity="0.3"/>
+<text x="620" y="290" text-anchor="middle" fill="#a0a0a0" opacity="0.15" font-family="monospace" font-size="6">MEMORY</text>
+<circle cx="836" cy="300" r="14" fill="none" stroke="#f97316" opacity="0.2" stroke-width="1"/>
+<circle cx="836" cy="300" r="4" fill="#f97316" opacity="0.3"/>
+<text x="836" y="290" text-anchor="middle" fill="#a0a0a0" opacity="0.15" font-family="monospace" font-size="6">SKILLS</text>
+<circle cx="1052" cy="300" r="14" fill="none" stroke="#f97316" opacity="0.2" stroke-width="1"/>
+<circle cx="1052" cy="300" r="4" fill="#f97316" opacity="0.3"/>
+<text x="1052" y="290" text-anchor="middle" fill="#a0a0a0" opacity="0.15" font-family="monospace" font-size="6">TOOLS</text>
+<!-- Level 2 branches -->
+<line x1="620" y1="314" x2="460" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="620" y1="314" x2="620" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="620" y1="314" x2="780" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="836" y1="314" x2="780" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="836" y1="314" x2="892" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="1052" y1="314" x2="892" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="1052" y1="314" x2="1052" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<line x1="1052" y1="314" x2="1212" y2="440" stroke="#f97316" opacity="0.08" stroke-width="0.8"/>
+<!-- Level 2 nodes -->
+<circle cx="460" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+<circle cx="620" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+<circle cx="780" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+<circle cx="892" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+<circle cx="1052" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+<circle cx="1212" cy="440" r="8" fill="#f97316" fill-opacity="0.05" stroke="#f97316" opacity="0.12" stroke-width="0.8"/>
+
+</svg>

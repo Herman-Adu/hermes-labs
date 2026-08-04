@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<!-- Chat bubble -->
+<rect x="200" y="250" width="340" height="280" rx="16" fill="#f97316" fill-opacity="0.03" stroke="#f97316" opacity="0.08" stroke-width="1"/>
+<path d="M200 480 L230 520 L260 480" fill="#f97316" fill-opacity="0.03" stroke="#f97316" opacity="0.08" stroke-width="1"/>
+<circle cx="240" cy="280" r="16" fill="#f97316" opacity="0.12" filter="url(#glow)"/>
+<text x="240" y="284" text-anchor="middle" fill="#f97316" opacity="0.5" font-family="monospace" font-size="9">H</text>
+<text x="275" y="286" fill="#a0a0a0" opacity="0.3" font-family="monospace" font-size="10">Hermes Agent</text>
+<text x="275" y="300" fill="#a0a0a0" opacity="0.15" font-family="monospace" font-size="8">online</text>
+<!-- Chat messages -->
+<rect x="260" y="320" width="240" height="30" rx="6" fill="#f97316" fill-opacity="0.06"/>
+<text x="280" y="339" fill="#e0e0e0" opacity="0.3" font-family="monospace" font-size="8">Analyze this error log</text>
+<rect x="230" y="360" width="280" height="50" rx="6" fill="#22c55e" fill-opacity="0.04" stroke="#22c55e" opacity="0.06" stroke-width="0.5"/>
+<text x="250" y="380" fill="#22c55e" opacity="0.35" font-family="monospace" font-size="8">✓ Error found at line 142:</text>
+<text x="250" y="395" fill="#22c55e" opacity="0.25" font-family="monospace" font-size="7">NullReferenceException — fixed</text>
+<rect x="260" y="420" width="200" height="30" rx="6" fill="#f97316" fill-opacity="0.06"/>
+<text x="280" y="439" fill="#e0e0e0" opacity="0.3" font-family="monospace" font-size="8">Deploy the fix</text>
+<!-- Terminal on right -->
+<rect x="750" y="200" width="700" height="420" rx="10" fill="#0a0a0a" stroke="#f97316" opacity="0.06" stroke-width="1"/>
+<circle cx="775" cy="225" r="6" fill="#ef4444" opacity="0.5"/>
+<circle cx="795" cy="225" r="6" fill="#eab308" opacity="0.5"/>
+<circle cx="815" cy="225" r="6" fill="#22c55e" opacity="0.5"/>
+<text x="780" y="270" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="11">$ hermes telegram start</text>
+<text x="780" y="300" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="11">✓ Gateway initialized @HermesAgentBot</text>
+<text x="780" y="340" fill="#e0e0e0" opacity="0.25" font-family="monospace" font-size="11">Listening for messages ...</text>
+<text x="780" y="370" fill="#e0e0e0" opacity="0.25" font-family="monospace" font-size="11">[12:34] @user: Analyze this error log</text>
+<text x="780" y="400" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="11">→ Spawning agent session ...</text>
+<text x="780" y="430" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="11">✓ Fix deployed to production</text>
+<text x="780" y="460" fill="#22c55e" opacity="0.5" font-family="monospace" font-size="11">$ ▊</text>
+
+</svg>

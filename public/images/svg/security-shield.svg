@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<!-- Hexagonal grid pattern -->
+<g stroke="#f97316" stroke-opacity="0.04" stroke-width="0.5" fill="none">
+  <polygon points="300,200 400,150 500,200 500,300 400,350 300,300"/>
+  <polygon points="500,200 600,150 700,200 700,300 600,350 500,300"/>
+  <polygon points="700,200 800,150 900,200 900,300 800,350 700,300"/>
+  <polygon points="300,300 400,250 500,300 500,400 400,450 300,400"/>
+  <polygon points="500,300 600,250 700,300 700,400 600,450 500,400"/>
+  <polygon points="700,300 800,250 900,300 900,400 800,450 700,400"/>
+  <polygon points="400,350 500,300 600,350 600,450 500,500 400,450"/>
+  <polygon points="600,350 700,300 800,350 800,450 700,500 600,450"/>
+</g>
+<!-- Shield shape -->
+<path d="M836 250 L1000 320 L1000 500 Q1000 650 836 750 Q672 650 672 500 L672 320 Z" fill="none" stroke="#f97316" opacity="0.12" stroke-width="2"/>
+<path d="M836 270 L970 330 L970 490 Q970 620 836 710 Q702 620 702 490 L702 330 Z" fill="none" stroke="#f97316" opacity="0.08" stroke-width="1"/>
+<circle cx="836" cy="480" r="60" fill="none" stroke="#f97316" opacity="0.15" stroke-width="1.5"/>
+<circle cx="836" cy="480" r="8" fill="#f97316" opacity="0.4" filter="url(#glow)"/>
+<text x="836" y="780" text-anchor="middle" fill="#f97316" opacity="0.12" font-family="monospace" font-size="10" letter-spacing="6">PROTECTED // DOCKER ISOLATED</text>
+
+</svg>

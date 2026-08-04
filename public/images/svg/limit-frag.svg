@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs>
+  <radialGradient id="og" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="og2" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-lg">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1672" height="941" fill="#0a0a0a"/>
+<rect width="1672" height="941" fill="url(#og)"/>
+<rect x="200" y="150" width="600" height="400" rx="8" fill="none" stroke="#f97316" stroke-opacity="0.1" stroke-width="1"/>
+<rect x="200" y="150" width="200" height="400" rx="8" fill="#f97316" fill-opacity="0.03" stroke="#f97316" stroke-opacity="0.15" stroke-width="0.5"/>
+<line x1="400" y1="150" x2="400" y2="550" stroke="#f97316" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="600" y="150" width="100" height="200" rx="8" fill="none" stroke="#f97316" stroke-opacity="0.05" stroke-width="0.5"/>
+<rect x="700" y="150" width="100" height="200" rx="8" fill="none" stroke="#f97316" stroke-opacity="0.05" stroke-width="0.5"/>
+<rect x="560" y="380" width="240" height="170" rx="8" fill="#f97316" fill-opacity="0.02" stroke="#f97316" stroke-opacity="0.08" stroke-width="0.5"/>
+<line x1="200" y1="550" x2="800" y2="550" stroke="#f97316" stroke-opacity="0.05" stroke-width="0.5"/>
+<text x="310" y="440" fill="#f97316" opacity="0.2" font-family="monospace" font-size="8" letter-spacing="4">CONTEXT FRAGMENTED</text>
+<!-- Right-side stat cards -->
+<rect x="1050" y="200" width="240" height="70" rx="6" fill="#f97316" fill-opacity="0.03" stroke="#f97316" stroke-opacity="0.08" stroke-width="0.5"/>
+<text x="1080" y="235" fill="#f97316" opacity="0.4" font-family="monospace" font-size="28" font-weight="bold">5m</text>
+<text x="1170" y="235" fill="#a0a0a0" opacity="0.3" font-family="monospace" font-size="10">Avg context limit</text>
+<rect x="1050" y="290" width="240" height="70" rx="6" fill="#f97316" fill-opacity="0.03" stroke="#f97316" stroke-opacity="0.08" stroke-width="0.5"/>
+<text x="1080" y="325" fill="#f97316" opacity="0.4" font-family="monospace" font-size="28" font-weight="bold">87%</text>
+<text x="1170" y="325" fill="#a0a0a0" opacity="0.3" font-family="monospace" font-size="10">Sessions lose context</text>
+<rect x="1050" y="380" width="240" height="70" rx="6" fill="#f97316" fill-opacity="0.03" stroke="#f97316" stroke-opacity="0.08" stroke-width="0.5"/>
+<text x="1080" y="415" fill="#22c55e" opacity="0.4" font-family="monospace" font-size="28" font-weight="bold">0</text>
+<text x="1170" y="415" fill="#a0a0a0" opacity="0.3" font-family="monospace" font-size="10">With Hermes memory</text>
+
+</svg>
