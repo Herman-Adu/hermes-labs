@@ -43,25 +43,31 @@ export default function BlogPage() {
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="font-mono text-2xl sm:text-3xl font-bold text-white mb-8">Latest articles</h2>
             <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {blogPosts.map((post) => (
-                <div key={post.id} className="bg-white/[0.03] backdrop-blur-xl rounded-xl border border-orange-500/10 p-6 flex flex-col min-h-[200px]">
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="flex gap-2 mb-2 flex-wrap">
-                      {post.tags.map((tag) => (
-                        <span key={tag} className="font-mono text-[9px] text-orange-400/50 tracking-wider uppercase border border-orange-500/10 rounded px-1.5 py-0.5">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <p className={`font-mono text-[10px] ${statusColors[post.status] || "text-terminal-dim"} tracking-wider mb-2`}>
-                    {post.status.toUpperCase()}
-                    {post.date && <span className="text-gray-600 ml-2">// {post.date}</span>}
-                  </p>
-                  <h3 className="font-mono text-sm text-white font-medium mb-1 flex-1">{post.title}</h3>
-                  <p className="font-mono text-xs text-gray-500 mt-auto">{post.excerpt}</p>
-                </div>
-              ))}
+              {blogPosts.map((post) => {
+                const Wrapper = post.slug ? "a" : "div";
+                const wrapperProps = post.slug
+                  ? { href: `/blog/${post.slug}`, className: "block bg-white/[0.03] backdrop-blur-xl rounded-xl border border-orange-500/10 p-6 flex flex-col min-h-[200px] hover:border-orange-500/30 transition-colors group" }
+                  : { className: "bg-white/[0.03] backdrop-blur-xl rounded-xl border border-orange-500/10 p-6 flex flex-col min-h-[200px]" };
+                return (
+                  <Wrapper key={post.id} {...wrapperProps}>
+                    {post.tags && post.tags.length > 0 && (
+                      <div className="flex gap-2 mb-2 flex-wrap">
+                        {post.tags.map((tag) => (
+                          <span key={tag} className="font-mono text-[9px] text-orange-400/50 tracking-wider uppercase border border-orange-500/10 rounded px-1.5 py-0.5">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <p className={`font-mono text-[10px] ${statusColors[post.status] || "text-terminal-dim"} tracking-wider mb-2`}>
+                      {post.status.toUpperCase()}
+                      {post.date && <span className="text-gray-600 ml-2">// {post.date}</span>}
+                    </p>
+                    <h3 className="font-mono text-sm text-white font-medium mb-1 flex-1 group-hover:text-orange-400 transition-colors">{post.title}</h3>
+                    <p className="font-mono text-xs text-gray-500 mt-auto">{post.excerpt}</p>
+                  </Wrapper>
+                );
+              })}
             </div>
             <div className="mt-16 text-center">
               <div className="bg-black rounded-xl border border-orange-500/20 p-6 max-w-lg mx-auto">
