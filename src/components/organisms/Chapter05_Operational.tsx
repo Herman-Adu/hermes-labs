@@ -31,7 +31,7 @@ export function Chapter05_Operational({ testimonials = defaultReports, title, ti
     if (!section) return;
     const ctx = gsap.context(() => {
       if (imgRef.current) {
-        gsap.fromTo(imgRef.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
+        gsap.fromTo(imgRef.current, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
       }
       gsap.fromTo(".ops-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 70%", once: true } });
     }, section);
@@ -53,7 +53,7 @@ export function Chapter05_Operational({ testimonials = defaultReports, title, ti
         <p className="text-gray-500 text-sm sm:text-base max-w-xl mb-10">What happens when real developers deploy autonomous agents into production.</p>
 
         {/* Full-width image banner */}
-        <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05] mb-8" style={{ opacity: 0 }}>
+        <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05] mb-8" style={{ clipPath: "inset(0 100% 0 0)" }}>
           <Image src="/images/ops-agent.png" alt="Autonomous agent interface" width={1672} height={941} className="w-full h-auto" />
         </div>
 

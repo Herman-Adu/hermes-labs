@@ -25,7 +25,7 @@ export function Chapter03_Breakthrough() {
 
     const ctx = gsap.context(() => {
       // Horizontal scroll WITH proper pin.
-      // The pin is applied to the in-viewport sticky child, NOT the tall section,
+      // The pin is applied to the section itself, NOT a child,
       // avoiding the React 19 insertBefore error.
       gsap.to(track, {
         xPercent: -300,
@@ -40,6 +40,9 @@ export function Chapter03_Breakthrough() {
           invalidateOnRefresh: true,
         },
       });
+
+      // clipPath reveal on each panel image as it enters the viewport
+      gsap.fromTo(".panel-image", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, stagger: 0.3, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 70%", once: true } });
     }, section);
     return () => ctx.revert();
   }, []);
@@ -66,7 +69,7 @@ export function Chapter03_Breakthrough() {
                 </div>
               </div>
               <div className={i % 2 === 0 ? "order-2" : "order-1"}>
-                <div className="rounded-xl overflow-hidden border border-white/[0.05]">
+                <div className="panel-image rounded-xl overflow-hidden border border-white/[0.05]" style={{ clipPath: "inset(0 100% 0 0)" }}>
                   <Image src="/images/breakthrough-tree.png" alt={panel.title} width={1672} height={941} className="w-full h-auto" />
                 </div>
               </div>

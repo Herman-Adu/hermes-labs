@@ -1,58 +1,77 @@
 #!/usr/bin/env bash
 # Kanban Board Setup for HermesLabs Landing Page
-# Run this from your host terminal (not Docker)
+# Run from host terminal (not Docker)
 # Usage: bash scripts/setup-kanban.sh
 
+set -e
+BOARD="hermeslabs-v3"
+TENANT="landing-page"
 KANBAN="hermes kanban"
 
 echo "=== HermesLabs Kanban Setup ==="
 
-# Initialize the board
-$KANBAN init "hermeslabs-v3" 2>/dev/null || echo "Board exists"
+# Initialize the board (init accepts --board; create/list use env var)
+$KANBAN init --board "$BOARD" 2>/dev/null && echo "Board created" || echo "Board exists"
 
-# Add tasks
-$KANBAN create "vault" --board "hermeslabs-v3" \
-  --title "Seed Obsidian vault with architecture knowledge" \
-  --status done
-
-$KANBAN create "skills" --board "hermeslabs-v3" \
-  --title "Create KIE + architecture skills" \
-  --status done
-
-$KANBAN create "data-layer" --board "hermeslabs-v3" \
-  --title "Wire all pages to data layer" \
-  --status done
-
-$KANBAN create "telegram-gateway" --board "hermeslabs-v3" \
-  --title "Telegram gateway page + data" \
-  --status done
-
-$KANBAN create "active-nav" --board "hermeslabs-v3" \
-  --title "Active nav links + scroll-spy hook" \
-  --status done
-
-$KANBAN create "kie-png-recovery" --board "hermeslabs-v3" \
-  --title "Recover KIE PNG images from dashboard" \
-  --status done
-
-$KANBAN create "github-init" --board "hermeslabs-v3" \
-  --title "Initialize GitHub repo + feature branches"
-
-$KANBAN create "kanban-ops" --board "hermeslabs-v3" \
-  --title "Set up Kanban multi-agent operations"
-
-$KANBAN create "docker-deep-dive" --board "hermeslabs-v3" \
-  --title "Docker sandbox deep-dive blog post"
-
-$KANBAN create "agent-spawning" --board "hermeslabs-v3" \
-  --title "Multi-agent spawning tutorial"
-
-$KANBAN create "gsap-polish" --board "hermeslabs-v3" \
-  --title "Polish GSAP animations, timings, effects"
-
-$KANBAN create "mdx-blog" --board "hermeslabs-v3" \
-  --title "MDX blog alongside landing page"
+# Use environment variable for all subsequent commands
+export HERMES_KANBAN_BOARD="$BOARD"
 
 echo ""
-echo "=== Board Summary ==="
-$KANBAN list --board "hermeslabs-v3"
+echo "=== Creating tasks ==="
+
+$KANBAN create "Wire all pages to data layer" \
+  --tenant "$TENANT" \
+  --body "Import data from src/data/ into page.tsx, agents, security, blog."
+
+$KANBAN create "Active nav links + scroll-spy" \
+  --tenant "$TENANT" \
+  --body "usePathname() for top-level, useActiveSection() for HOME sub-links."
+
+$KANBAN create "Telegram gateway page" \
+  --tenant "$TENANT" \
+  --body "Create /telegram page with dedicated data file and section iteration."
+
+$KANBAN create "Footer from navigation.ts" \
+  --tenant "$TENANT" \
+  --body "Import getSiteConfig() and render footer.groups dynamically."
+
+$KANBAN create "Recover KIE PNG images" \
+  --tenant "$TENANT" \
+  --body "Download existing KIE-generated PNGs from dashboard tempfile URLs."
+
+$KANBAN create "Seed Obsidian vault" \
+  --tenant "$TENANT" \
+  --body "Create 8 knowledge-base notes in /project/Obsidian LLM Wiki/."
+
+$KANBAN create "Create KIE + architecture skills" \
+  --tenant "$TENANT" \
+  --body "Create kie-image-workflow and landing-page-v3-architecture skills."
+
+$KANBAN create "Git init + feature branches" \
+  --tenant "$TENANT" \
+  --body "git init, rename to main, create feature/ branches."
+
+echo ""
+echo "=== Creating upcoming work items ==="
+
+$KANBAN create "Polish GSAP animations" \
+  --tenant "$TENANT" \
+  --body "Tweak timings, effects, fix React 19 pin conflicts."
+
+$KANBAN create "MDX blog section" \
+  --tenant "$TENANT" \
+  --body "Build MDX blog with terminal aesthetic."
+
+$KANBAN create "Docker sandbox deep-dive" \
+  --tenant "$TENANT" \
+  --body "Write Docker sandbox blog post."
+
+$KANBAN create "Agent spawning tutorial" \
+  --tenant "$TENANT" \
+  --body "Multi-agent orchestration tutorial."
+
+echo ""
+echo "=== Board: $BOARD ==="
+$KANBAN list
+echo ""
+echo "Done. Open: hermes dashboard -> Kanban in left nav"

@@ -30,7 +30,7 @@ export function Chapter06_Join() {
         });
       }
       if (imgRef.current) {
-        gsap.fromTo(imgRef.current, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 80%", once: true } });
+        gsap.fromTo(imgRef.current, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 80%", once: true } });
       }
       gsap.fromTo(".join-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, delay: 2.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
     }, section);
@@ -47,7 +47,7 @@ export function Chapter06_Join() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left: Image */}
-          <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05]" style={{ opacity: 0 }}>
+          <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05]" style={{ clipPath: "inset(0 100% 0 0)" }}>
             <Image src="/images/join-portal-16x9.png" alt="Portal gateway" width={1672} height={941} className="w-full h-auto" />
           </div>
 
