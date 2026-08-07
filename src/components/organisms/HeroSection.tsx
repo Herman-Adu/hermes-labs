@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { Button } from "@/components/atoms/Button";
 import Image from "next/image";
 import { Badge } from "@/components/atoms/Badge";
+import { ParallaxBg } from "@/components/atoms/ParallaxBg";
 
 interface HeroCTA {
   label: string;
@@ -42,10 +43,10 @@ export function HeroSection({ bgImage, badge, title, description, cta, backLink,
     <section ref={ref} className={`relative min-h-screen flex items-center justify-center overflow-hidden ${className}`}>
       <div className="absolute inset-0 bg-[#0a0a0a]" />
       {bgImage && (
-        <div className="absolute inset-0">
+        <ParallaxBg speed={0.15} className="absolute inset-0">
           <Image src={bgImage} alt="" fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#0a0a0a]" />
-        </div>
+        </ParallaxBg>
       )}
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-orange-500/15 blur-[150px]" />

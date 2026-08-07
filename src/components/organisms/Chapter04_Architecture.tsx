@@ -34,7 +34,7 @@ export function Chapter04_Architecture({ features = defaultLayers, title, titleH
     if (!section) return;
     const ctx = gsap.context(() => {
       if (imgRef.current) {
-        gsap.fromTo(imgRef.current, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
+        gsap.fromTo(imgRef.current, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
       }
       gsap.fromTo(".arch-layer", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 75%", once: true } });
     }, section);
@@ -48,7 +48,7 @@ export function Chapter04_Architecture({ features = defaultLayers, title, titleH
         <h2 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white mb-12">
           {titleHtml ? <span dangerouslySetInnerHTML={{ __html: titleHtml }} /> : (title || <>The stack is <span className="text-orange-400">layered.</span></>)}
         </h2>
-        <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05] mb-12" style={{ opacity: 0 }}>
+        <div ref={imgRef} className="rounded-xl overflow-hidden border border-white/[0.05] mb-12" style={{ clipPath: "inset(0 100% 0 0)" }}>
           <Image src="/images/architecture-stack.png" alt="Hermes architecture layers" width={1672} height={941} className="w-full h-auto" />
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
