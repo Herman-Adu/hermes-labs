@@ -1,0 +1,133 @@
+---
+title: "Multi-Agent Orchestration"
+date: "2026-08-05"
+tags: ["agents", "orchestration", "tutorial"]
+author: "Hermes Engineering"
+---
+
+# Multi-Agent Orchestration
+
+Running coordinated agent teams for complex workflows. One agent builds, another reviews, a third deploys — all working in parallel.
+
+## The Problem
+
+Complex software projects have natural phases: research, design, build, review, test, deploy. A single agent doing all of these sequentially means:
+
+- **Context switching** — loading and unloading different concerns
+- **Serial bottlenecks** — waiting for each phase to finish
+- **No peer review** — the same agent evaluates its own work
+- **Single point of failure** — one mistake cascades through the pipeline
+
+The solution: specialized agents working in parallel, each with a focused mission.
+
+## Spawning vs Delegation
+
+Hermes offers two approaches to multi-agent work:
+
+| | `delegate_task` | Spawning a `hermes` process |
+|---|---|---|
+| Isolation | Separate conversation, shared process | Fully independent process |
+| Duration | Minutes (bounded by parent loop) | Hours/days |
+| Tool access | Subset of parent's tools | Full tool access |
+| Interactive | No | Yes (PTY mode) |
+| Use case | Quick parallel subtasks | Long autonomous missions |
+
+**`delegate_task`** is for quick, bounded subtasks — research a question, write a function, check a file. The child runs, returns its result, and exits.
+
+**Process spawning** is for long-running autonomous missions — build an entire feature, run a CI/CD pipeline, monitor a service overnight.
+
+## One-Shot Mode (Fire and Forget)
+
+For simple, self-contained tasks, use `hermes chat -q`:
+
+```bash
+hermes chat -q 'Research gRPC performance benchmarks and write a summary to ~/research/grpc.md'
+```
+
+Wrap it in a background terminal process for long tasks:
+
+```bash
+terminal(command="hermes chat -q 'Set up CI/CD for ~/myapp'", background=true)
+```
+
+The agent runs independently, logs everything, and you can check progress anytime.
+
+## Interactive PTY Mode (via tmux)
+
+Hermes uses `prompt_toolkit` for its interactive shell, which requires a real terminal. Use `tmux` to spawn interactive sessions:
+
+```bash
+# Start a new agent session in a tmux pane
+tmux new-session -d -s agent1 -x 120 -y 40 'hermes'
+
+# Wait for startup, then send a task
+sleep 8 && tmux send-keys -t agent1 'Build a FastAPI auth service' Enter
+
+# Read output
+sleep 20 && tmux capture-pane -t agent1 -p
+
+# Send follow-up
+tmux send-keys -t agent1 'Add rate limiting middleware' Enter
+
+# Exit cleanly
+tmux send-keys -t agent1 '/exit' Enter
+sleep 2 && tmux kill-session -t agent1
+```
+
+This gives you full interactive control — you can see what the agent is doing, send mid-course corrections, and inspect results at any point.
+
+## Coordinating Multiple Agents
+
+The real power comes from running agents in parallel, each with a specialized role:
+
+```bash
+# Agent A: backend
+tmux new-session -d -s backend -x 120 -y 40 'hermes -w'
+sleep 8 && tmux send-keys -t backend 'Build REST API for user management' Enter
+
+# Agent B: frontend
+tmux new-session -d -s frontend -x 120 -y 40 'hermes -w'
+sleep 8 && tmux send-keys -t frontend 'Build React dashboard for user management' Enter
+
+# Check progress periodically
+tmux capture-pane -t backend -p | tail -30
+tmux capture-pane -t frontend -p | tail -30
+
+# Relay context between agents
+tmux send-keys -t frontend 'Here is the API schema from backend: ...' Enter
+```
+
+The `-w` flag (worktree mode) is critical when spawning agents that edit code — it prevents git conflicts by having each agent work in its own directory.
+
+## Session Resume
+
+Long-running sessions can be paused and resumed:
+
+```bash
+# Resume most recent session
+tmux new-session -d -s resumed 'hermes --continue'
+
+# Resume a specific session by ID
+tmux new-session -d -s resumed 'hermes --resume 20260225_143052_a1b2c3'
+```
+
+This is especially useful for overnight missions — start a build, go home, resume in the morning to inspect results.
+
+## Best Practices
+
+1. **Prefer `delegate_task` for quick subtasks** — less overhead than spawning a full process
+2. **Use `-w` (worktree mode)** for code-editing agents to prevent git conflicts
+3. **Set reasonable timeouts** — complex tasks can take 5-10 minutes
+4. **Use `hermes chat -q` for fire-and-forget** — no PTY needed for simple commands
+5. **Use tmux for interactive sessions** — raw PTY has `\r` vs `\n` issues with prompt_toolkit
+6. **For scheduled tasks**, use the `cronjob` tool instead of spawning — it handles delivery and retry
+
+## What's Next
+
+This is the foundation of our multi-agent architecture. Coming up:
+
+- **Agent communication protocols** — how agents share context and results
+- **Pipeline orchestration** — chaining agents into build-test-deploy pipelines
+- **Monitoring and alerting** — tracking agent health across long-running missions
+
+Multi-agent orchestration turns Hermes from a single assistant into a full engineering team. One agent researches, another builds, a third reviews — all working in parallel, coordinated through the same framework.

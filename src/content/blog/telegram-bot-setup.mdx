@@ -1,0 +1,91 @@
+---
+title: "Telegram Bot Setup Guide"
+date: "2026-08-04"
+tags: ["telegram", "gateway", "tutorial"]
+author: "Hermes Engineering"
+---
+
+# Telegram Bot Setup Guide
+
+Connect Hermes to Telegram in under 10 minutes. Full tool access, persistent memory, and skill loading — all through your Telegram chat.
+
+## Prerequisites
+
+- A running Hermes Desktop or CLI instance
+- A Telegram account
+- [BotFather](https://t.me/botfather) access on Telegram
+
+## Step 1: Create a Bot
+
+Open Telegram and message [@BotFather](https://t.me/botfather):
+
+```
+/newbot
+```
+
+Follow the prompts:
+
+1. Choose a display name (e.g. `My Hermes Bot`)
+2. Choose a username ending in `bot` (e.g. `my_hermes_bot`)
+3. Save the API token — you'll need it in step 3
+
+## Step 2: Get Your Chat ID
+
+Message your new bot once, then fetch updates:
+
+```bash
+curl https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates
+```
+
+Look for the `chat` → `id` field in the response. That's your chat ID.
+
+## Step 3: Configure Hermes
+
+Add the Telegram gateway to your Hermes config:
+
+```yaml
+# config.yaml
+gateways:
+  telegram:
+    enabled: true
+    bot_token: "<YOUR_BOT_TOKEN>"
+    allowed_chat_ids:
+      - <YOUR_CHAT_ID>
+```
+
+> **Security note:** Keep your bot token secret. Anyone with the token can control your bot.
+
+## Step 4: Restart and Test
+
+Restart Hermes Desktop, then send a message to your bot:
+
+```
+/start
+```
+
+You should receive a confirmation. Try a command:
+
+```
+What skills do I have?
+```
+
+## What Works
+
+| Feature | Telegram Support |
+|---------|-----------------|
+| Text chat | ✅ Full |
+| File uploads | ✅ Images, documents |
+| Voice messages | ✅ TTS replies |
+| Slash commands | ✅ Customizable |
+| Group chats | ✅ With permissions |
+| Inline queries | ✅ Coming soon |
+
+## Troubleshooting
+
+**Bot doesn't respond:** Check the bot token and chat ID. Make sure Hermes is running.
+
+**"Unauthorized" error:** Your chat ID isn't in `allowed_chat_ids`.
+
+**No updates:** Make sure you've sent at least one message to the bot.
+
+The Telegram gateway transforms your phone into a full Hermes terminal. From deployment to debugging, your agent is always a message away.

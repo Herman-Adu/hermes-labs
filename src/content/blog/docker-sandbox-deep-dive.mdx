@@ -1,0 +1,73 @@
+---
+title: "Docker Sandbox Deep-Dive"
+date: "2026-08-04"
+tags: ["security", "docker", "architecture"]
+author: "Hermes Engineering"
+---
+
+# Docker Sandbox Deep-Dive
+
+Every Hermes terminal command runs inside an isolated Docker container. This isn't a feature add-on — it's the foundation of our security model.
+
+## Why a Sandbox?
+
+Most AI coding agents run directly on your host with the same permissions as your terminal. That means:
+
+- **Root access** to your filesystem
+- **Unrestricted** network access
+- **No audit trail** of file operations
+- **Potential data exposure** of credentials and secrets
+
+Hermes inverts this model. The agent is treated as untrusted by default.
+
+## Container Architecture
+
+Each terminal session spawns a dedicated container with these properties:
+
+```
+Host System
+  └─ Hermes Desktop (CLI / App)
+       └─ Docker Container (agent session)
+            ├─ /workspace  → ephemeral working dir
+            ├─ /project    → explicit host mount (read-write)
+            ├─ /skills     → read-only skill files
+            └─ /tools      → isolated tool runtime
+```
+
+Only the `/project` mount has bidirectional access to your host. Everything else lives inside the container and is destroyed when the session ends.
+
+## Verifying Isolation
+
+You can verify the sandbox yourself:
+
+```bash
+grep ' /project ' /proc/self/mountinfo
+```
+
+This shows exactly which host folder is mounted. Compare inode numbers:
+
+```bash
+stat -c '%i %n' /workspace
+```
+
+A different inode from your host path confirms true isolation.
+
+## Why Not Just chroot or VM?
+
+| Approach | Isolation | Speed | Dev UX |
+|----------|-----------|-------|--------|
+| chroot | Weak | Fast | Fragile |
+| Full VM | Strong | Slow | Heavy |
+| Docker | Strong | Fast | Natural |
+
+Docker gives us the isolation of a VM with the speed and ergonomics of a native process. Every major CI/CD pipeline already uses this model.
+
+## Security Guarantees
+
+1. **No persistent daemons** — containers are destroyed after each session
+2. **No leaked credentials** — only forwarded env vars are visible
+3. **No host filesystem access** — only mounted volumes
+4. **Read-only skills layer** — the agent cannot modify its own instructions
+5. **Full audit log** — every command is recorded
+
+This isn't about distrusting the model. It's about designing a system that's safe by default, regardless of what the model does next.
