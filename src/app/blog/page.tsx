@@ -13,6 +13,7 @@ export default function BlogPage() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
     const grid = gridRef.current;
     if (!grid) return;
     const ctx = gsap.context(() => {
